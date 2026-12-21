@@ -4,21 +4,18 @@ definePageMeta({
   description: 'Matt Crandel is a seasoned front end web developer with over ten years experience working with everything from small businesses to large corporations.'
 });
 
-const { data: posts } = await useAsyncData('blog', () => queryCollection('blog').order('date', 'DESC').all())
-
-// const { data: posts2 } = await useAsyncData('blog', () => queryCollection('blog').all())
-
-// console.log(posts2.value);
+const { data: posts } = await useAsyncData('blog', () =>
+  queryCollection('blog')
+    .select('path', 'title', 'category', 'date', 'image')
+    .order('date', 'DESC')
+    .all()
+)
 </script>
 <template>
   <div class="blog-index-container">
     <header class="page-header">
       <h1>Blog</h1>
     </header>
-    <ContentRenderer
-      v-if="posts"
-      :value="posts"
-    />
     <div class="post-grid">
       <PostCard
         v-for="post in posts"

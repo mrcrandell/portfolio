@@ -108,8 +108,8 @@ section.page {
   .category-link::before {
     content: " ";
     display: inline-block;
-    -webkit-mask: url("~assets/img/folder-icon.svg") no-repeat;
-    mask: url("~assets/img/folder-icon.svg") no-repeat;
+    -webkit-mask: url("../../img/folder-icon.svg") no-repeat;
+    mask: url("../../img/folder-icon.svg") no-repeat;
     -webkit-mask-size: contain;
     mask-size: contain;
     background-size: contain;

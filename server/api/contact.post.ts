@@ -2,7 +2,7 @@ import mustache from "mustache";
 import juice from "juice/client.js";
 import formData from "form-data";
 import Mailgun from "mailgun.js";
-import { useContactValidation } from "../../composables/useContactValidation.js";
+import { useContactValidation } from "#shared/utils/contactValidation.js";
 const contactValidation = useContactValidation();
 
 // import * as templateDir from '../../public/emails/contact.html';
@@ -69,10 +69,8 @@ export default defineEventHandler(async (event) => {
   } */
   // Validate Turnstile token
   const token = (body.token || body["cf-turnstile-response"] || "") as string;
-  let ip = event.node.req.headers["cf-connecting-ip"] || "";
-  if (Array.isArray(ip)) {
-    ip = ip[0];
-  }
+  const forwardedIp = event.node.req.headers["cf-connecting-ip"];
+  const ip = (Array.isArray(forwardedIp) ? forwardedIp[0] : forwardedIp) ?? "";
   // console.log("ip", ip);
   // console.log("token", token);
   // console.log("secret", turnstileSecret);

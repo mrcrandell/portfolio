@@ -1,5 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-export default defineNuxtConfig({
+import type { NuxtConfig } from "nuxt/schema";
+
+export default {
   compatibilityDate: "2025-07-08",
   modules: [
     // ...
@@ -75,4 +77,4 @@ export default defineNuxtConfig({
       },
     },
   },
-});
+} satisfies NuxtConfig;

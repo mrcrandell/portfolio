@@ -1,4 +1,6 @@
 <script setup>
+import { useContactValidation } from "#shared/utils/contactValidation.js";
+
 // import { VueReCaptcha, useReCaptcha } from 'vue-recaptcha-v3';
 // const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 // import { load } from 'recaptcha-v3';

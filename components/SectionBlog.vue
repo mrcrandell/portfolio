@@ -1,6 +1,10 @@
 <script setup>
-const { data: posts } = await useAsyncData('blog', () =>
-  queryCollection('blog').limit(4).order('date', 'DESC').all()
+const { data: posts } = await useAsyncData('homepage-recent-posts', () =>
+  queryCollection('blog')
+    .select('path', 'title', 'category', 'date', 'image')
+    .limit(4)
+    .order('date', 'DESC')
+    .all()
 )
 </script>
 
