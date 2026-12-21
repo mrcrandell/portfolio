@@ -8,6 +8,7 @@ export default defineNuxtConfig({
       "@nuxtjs/eslint-module",
       {
         fix: true,
+        lintOnStart: false,
       },
     ],
     "nuxt-gtag",

@@ -1,5 +1,9 @@
 {
   "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "build": "nuxi build",
     "dev": "nuxt dev",
@@ -22,11 +26,9 @@
     "nuxt-gtag": "^1.1.2",
     "sass": "^1.67.0"
   },
-  "overrides": {
-    "vue": "latest"
-  },
   "dependencies": {
     "@nuxt/content": "^3.6.1",
+    "@nuxtjs/mdc": "0.23.7",
     "@pinia/nuxt": "^0.5.1",
     "better-sqlite3": "^11.10.0",
     "click-outside-vue3": "^4.0.1",

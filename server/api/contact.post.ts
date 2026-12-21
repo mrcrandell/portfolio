@@ -1,5 +1,5 @@
 import mustache from "mustache";
-import juice from "juice";
+import juice from "juice/client.js";
 import formData from "form-data";
 import Mailgun from "mailgun.js";
 import { useContactValidation } from "../../composables/useContactValidation.js";
