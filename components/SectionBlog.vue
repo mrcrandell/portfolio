@@ -11,13 +11,16 @@ const { data: posts } = await useAsyncData('blog', () =>
   >
     <div class="content">
       <header class="page-header">
-        <h1>Blog</h1>
+        <h2 class="h1">
+          Blog
+        </h2>
       </header>
       <div class="post-grid">
         <PostCard
           v-for="post in posts"
           :key="post.path"
           :post="post"
+          heading-level="h3"
         />
       </div>
       <div class="see-all-btn-container">

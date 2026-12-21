@@ -1,5 +1,8 @@
 <template>
-  <nav class="navbar">
+  <nav
+    class="navbar"
+    aria-label="Main"
+  >
     <ul>
       <li>
         <nuxtLink :to="{ path: '/', hash: '#portfolio' }">
@@ -48,7 +51,7 @@ nav.navbar {
       border: 0;
       background: transparent;
       display: block;
-      padding: 0.5rem 0.0625rem;
+      padding: 0.625rem 0.375rem;
       @media (min-width: $grid-md) {
         font-size: 1.25rem; // 20px
       }

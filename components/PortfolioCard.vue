@@ -57,7 +57,7 @@ const hoverImgs = computed(() => {
         >
         <img
           :src="project.displayImg"
-          :alt="project.name"
+          alt=""
           class="img-fluid main-img"
           width="355"
           height="213"
@@ -72,7 +72,7 @@ const hoverImgs = computed(() => {
         >
         <img
           :src="project.hoverImg"
-          :alt="project.name"
+          alt=""
           class="img-fluid hover-img"
           width="355"
           height="213"
@@ -90,9 +90,9 @@ const hoverImgs = computed(() => {
         >
           {{ project.city }}, {{ project.state }}
         </div>
-        <button class="btn btn-sm btn-primary">
+        <span class="btn btn-sm btn-primary">
           View Project
-        </button>
+        </span>
       </div>
     </div>
   </nuxt-link>

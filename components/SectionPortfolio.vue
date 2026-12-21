@@ -14,10 +14,12 @@ import projects from '@/assets/data/portfolio.json';
   >
     <div class="content">
       <header class="page-header">
-        <h1>Portfolio</h1>
+        <h2 class="h1">
+          Portfolio
+        </h2>
         <p>
-          I am a seasoned front end web developer with over ten years experience
-          working with everything from small businesses to large corporations.
+          Here are a few of the websites and apps I’ve built, from small-business
+          sites to larger web projects.
         </p>
       </header>
       <div class="portfolio-grid">

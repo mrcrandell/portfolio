@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { format, parseISO } from 'date-fns';
 const props = defineProps({
+  headingLevel: {
+    type: String,
+    default: 'h2',
+  },
   post: {
     type: Object,
     default() {
@@ -27,16 +31,19 @@ const datetime = computed(() =>
         loading="lazy"
         class="img-fluid"
         :src="post.image"
-        :alt="post?.image || ''"
+        alt=""
       >
     </div>
     <div class="post-tile-content">
       <div class="entry-meta">
         {{ post?.category }}
       </div>
-      <h1 class="entry-title">
+      <component
+        :is="headingLevel"
+        class="entry-title"
+      >
         {{ post?.title }}
-      </h1>
+      </component>
       <div class="entry-meta">
         <time
           class="updated"
@@ -48,11 +55,11 @@ const datetime = computed(() =>
           {{ post.readTime }}
         </div> -->
       </div>
-      <button
+      <span
         class="btn btn-sm btn-primary btn-read-more"
       >
         Read More
-      </button>
+      </span>
     </div>
   </NuxtLink>
 </template>

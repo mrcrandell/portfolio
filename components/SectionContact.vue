@@ -158,17 +158,18 @@ async function submitForm() {
           loading="lazy"
           class="img-fluid"
           src="~assets/img/section-contact/contact-wallpaper.jpg"
-          alt="Contact"
+          alt=""
         >
       </picture>
     </BaseBackground>
     <div class="content">
       <header class="page-header">
-        <h1>Contact</h1>
+        <h2 class="h1">
+          Contact
+        </h2>
         <p>
-          While I am not currently looking for new opportunities, I'd still love
-          to hear from you. Whether you have a question or just want to say hi,
-          use the form below and I'll get back with you.
+          Have a question about my work or a project in mind? Use the form below
+          and I’ll get back with you.
         </p>
       </header>
       <div class="contact-grid">
@@ -295,7 +296,7 @@ section#contact {
     position: relative;
     z-index: 9;
   }
-  h1,
+  h2,
   h2 {
     color: #fff;
   }

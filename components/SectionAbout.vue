@@ -41,7 +41,7 @@
           loading="lazy"
           class="img-fluid"
           src="~assets/img/section-about/about-wallpaper.jpg"
-          alt="Contact"
+          alt=""
         >
       </picture>
     </BaseBackground>
@@ -74,15 +74,17 @@
       </div>
       <div>
         <header class="page-header">
-          <h1>Hi, I'm Matt Crandell</h1>
+          <h2 class="h1">
+            Hi, I'm Matt Crandell
+          </h2>
         </header>
         <p>
-          Ever since I launched my first website in 2001, I have had a great
-          passion for web development. Currently, I am a full-time employee for
-          a marketing company where I handle various projects to satisfy their
-          web and app development needs. Always a tinkerer, I enjoy playing with
-          various side projects and freelance work. I hold degrees in Graphic
-          Design and Computer Information Systems from Ferris State University.
+          I launched my first website in 2001. I’ve been developing websites and
+          web apps professionally for over 15 years, and today I work as a senior
+          experiential developer. Most of my web work these days is in Vue, Nuxt,
+          TypeScript, and SCSS. I’m still a tinkerer and usually have a side
+          project going. I hold degrees in Graphic Design and Computer
+          Information Systems from Ferris State University.
         </p>
       </div>
       <div>
@@ -104,7 +106,9 @@
         </picture>
       </div>
       <div>
-        <h2>Hi, I'm Charli</h2>
+        <h3 class="h2">
+          Hi, I'm Charli
+        </h3>
         <p>What I lack in coding knowledge, I make up in cuteness.</p>
       </div>
     </div>
@@ -119,8 +123,8 @@ section#about {
     position: relative;
     z-index: 9;
   }
-  h1,
-  h2 {
+  h2,
+  h3 {
     color: #fff;
   }
   .page-header {

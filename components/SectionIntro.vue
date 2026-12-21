@@ -31,17 +31,17 @@
         >
         <source
           type="image/jpg"
-          edia="(min-width: 768px)"
+          media="(min-width: 768px)"
           srcset="
             ~assets/img/section-intro/intro-wallpaper.jpg    1x,
             ~assets/img/section-intro/intro-wallpaper@2x.jpg 2x
           "
         >
         <img
-          loading="lazy"
+          fetchpriority="high"
           class="img-fluid"
           src="~assets/img/section-intro/intro-wallpaper.jpg"
-          alt="Anybody can make a website"
+          alt=""
         >
       </picture>
     </BaseBackground>
@@ -56,7 +56,7 @@
         v-else
         class="slogan heading"
       >
-        Anybody can make a website, <br>let me make you a better one!
+        I build web apps and make the tricky parts simpler
       </h1>
       <div class="button-holder">
         <nuxtLink
@@ -66,6 +66,7 @@
           See For Yourself
           <svg
             class="i-chevron-bottom"
+            aria-hidden="true"
             viewBox="0 0 32 32"
             width="12"
             height="12"

@@ -1,17 +1,28 @@
 <script setup>
 const route = useRoute()
 
-useHead({
+useHead(() => ({
+  htmlAttrs: { lang: "en" },
   title: route.meta.title,
   meta: [
     { name: 'description', content: route.meta.description }
   ],
-});
+}));
 </script>
 <template>
   <div>
+    <a
+      class="skip-link"
+      href="#main-content"
+    >
+      Skip to main content
+    </a>
     <AppHeader />
-    <main class="main">
+    <main
+      id="main-content"
+      class="main"
+      tabindex="-1"
+    >
       <slot />
     </main>
     <AppFooter />

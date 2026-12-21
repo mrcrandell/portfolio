@@ -1,7 +1,7 @@
 <script setup>
 definePageMeta({
   title: "Matt Crandell's Portfolio | Web Developer",
-  description: 'Matt Crandel is a seasoned front end web developer with over ten years experience working with everything from small businesses to large corporations.'
+  description: 'Matt Crandell is a senior experiential developer with over 15 years of professional experience building websites and web apps.'
 });
 </script>
 <template>

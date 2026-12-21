@@ -3,7 +3,24 @@
 
 // Global
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: $nav-height-sm + 1rem;
+
+  @media (min-width: $grid-lg) {
+    scroll-padding-top: $nav-height + 1rem;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 21;
+  padding: 0.5rem 1rem;
+  background-color: #fff;
+
+  &:not(:focus) {
+    transform: translateY(calc(-100% - 0.5rem));
+  }
 }
 
 hr {
