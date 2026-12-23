@@ -14,11 +14,11 @@
           About
         </nuxtLink>
       </li>
-      <li>
+      <!-- <li>
         <nuxtLink to="/blog">
-          Blog
+          Notes
         </nuxtLink>
-      </li>
+      </li> -->
       <li>
         <nuxtLink :to="{ path: '/', hash: '#contact' }">
           Contact
@@ -45,6 +45,10 @@ nav.navbar {
     list-style: none;
     height: 100%;
     align-items: center;
+    @media (min-width: $grid-lg) {
+      justify-content: flex-end;
+      gap: rem(75);
+    }
     a,
     button {
       @extend a;

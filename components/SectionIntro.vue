@@ -56,7 +56,7 @@
         v-else
         class="slogan heading"
       >
-        I build web apps and make the tricky parts simpler
+        Anybody can build a web app. <br class="desktop-break">Let me help you create a better one.
       </h1>
       <div class="button-holder">
         <nuxtLink
@@ -115,6 +115,7 @@ export default {
     color: #fff;
     font-size: $h3-font-size;
     line-height: normal;
+    text-wrap: balance;
     //margin-top: 100px;
     margin-bottom: 2rem; // 32px
     @media (min-width: $grid-sm) {
@@ -123,6 +124,14 @@ export default {
     br {
       display: none;
       @media (min-width: $grid-sm) {
+        display: block;
+      }
+    }
+
+    br.desktop-break {
+      display: none;
+
+      @media (min-width: $grid-lg) {
         display: block;
       }
     }

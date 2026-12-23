@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { format, parseISO } from 'date-fns';
 const props = defineProps({
-  headingLevel: {
-    type: String,
-    default: 'h2',
-  },
   post: {
     type: Object,
     default() {
@@ -38,12 +34,9 @@ const datetime = computed(() =>
       <div class="entry-meta">
         {{ post?.category }}
       </div>
-      <component
-        :is="headingLevel"
-        class="entry-title"
-      >
+      <h2 class="entry-title">
         {{ post?.title }}
-      </component>
+      </h2>
       <div class="entry-meta">
         <time
           class="updated"

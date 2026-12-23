@@ -1,9 +1,21 @@
 <script lang="ts" setup>
 import { format, parseISO } from 'date-fns';
-const route = useRoute();
-const { data: post } = await useAsyncData(route.path, () => {
-  return queryCollection('blog').path(route.path).first()
+definePageMeta({
+  key: route => route.path,
 });
+
+const route = useRoute();
+const { data: post, error } = await useAsyncData(`development-note:${route.path}`, () =>
+  queryCollection('blog').path(route.path).first()
+);
+
+if (error.value) {
+  throw createError({ ...error.value, fatal: true });
+}
+
+if (!post.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Development note not found', fatal: true });
+}
 const formattedDate = computed(() =>
   post.value?.date ? format(parseISO(post.value.date), 'MMMM d, yyyy') : ''
 );
@@ -36,28 +48,30 @@ useHead(() => ({
           loading="lazy"
           class="img-fluid"
           :src="post.image"
-          :alt="post?.image || ''"
+          alt=""
         >
       </div>
       <div class="post-header">
-        <div clas="entry-meta">
-          <span>{{ post?.category }}</span>
-          <h1
-            class="entry-title"
-          >
-            {{ post?.title }}
-          </h1>
-          <div class="entry-meta">
-            <time
-              class="updated"
-              :datetime="datetime"
-            >
-              {{ formattedDate }}
-            </time>
-          <!-- <div class="read-time">
-            {{ post.readTime }}
-          </div> -->
+        <NuxtLink
+          class="notes-archive-link"
+          to="/blog"
+        >
+          Development Notes
+        </NuxtLink>
+        <h1 class="entry-title">
+          {{ post?.title }}
+        </h1>
+        <div class="entry-meta">
+          <div v-if="post?.category">
+            {{ post.category }}
           </div>
+          <time
+            v-if="datetime"
+            class="updated"
+            :datetime="datetime"
+          >
+            {{ formattedDate }}
+          </time>
         </div>
       </div>
     </header>
@@ -71,18 +85,15 @@ useHead(() => ({
 </template>
 
 <style lang="scss" scoped>
-/* .blog-post-container {
-    // padding: 7.5rem 2rem 0 2rem;
-    padding: ($nav-height + 3rem) 2rem 0 2rem;
-    > * {
-    max-width: $max-width;
-    margin-left: auto;
-    margin-right: auto;
+.post-masthead {
+  @media (max-width: ($grid-lg - 1px)) {
+    padding-top: $nav-height-sm + 1rem;
   }
-} */
-
-code {
-
 }
 
+.notes-archive-link {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  text-decoration: underline;
+}
 </style>

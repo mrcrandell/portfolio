@@ -1,10 +1,10 @@
 <script setup>
 definePageMeta({
-  title: "Matt Crandell's Blog | Web Developer",
-  description: 'Matt Crandel is a seasoned front end web developer with over ten years experience working with everything from small businesses to large corporations.'
+  title: 'Development Notes | Matt Crandell',
+  description: 'Notes from projects Matt Crandell has worked on, including web development, APIs and hosting.'
 });
 
-const { data: posts } = await useAsyncData('blog', () =>
+const { data: posts } = await useAsyncData('development-notes', () =>
   queryCollection('blog')
     .select('path', 'title', 'category', 'date', 'image')
     .order('date', 'DESC')
@@ -14,7 +14,8 @@ const { data: posts } = await useAsyncData('blog', () =>
 <template>
   <div class="blog-index-container">
     <header class="page-header">
-      <h1>Blog</h1>
+      <h1>Development Notes</h1>
+      <p>Notes on things I’ve built and what I learned along the way.</p>
     </header>
     <div class="post-grid">
       <PostCard
@@ -28,22 +29,37 @@ const { data: posts } = await useAsyncData('blog', () =>
 
 <style lang="scss" scoped>
 .blog-index-container {
-  padding: ($nav-height + 3rem) 2rem rem(32) 2rem;
-  /* > * {
+  padding: ($nav-height-sm + 2rem) 1rem 2rem;
+
+  @media (min-width: $grid-sm) {
+    padding-inline: 2rem;
+  }
+
+  @media (min-width: $grid-lg) {
+    padding-top: $nav-height + 3rem;
+  }
+
+  .page-header {
     max-width: $max-width;
-    margin-left: auto;
-    margin-right: auto;
-  } */
+    margin-inline: auto;
+
+    h1 {
+      font-size: clamp(2rem, 6vw, $h1-font-size);
+    }
+  }
 }
 .post-grid {
   display: grid;
   grid-gap: 2rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   max-width: $max-width;
   margin: 0 auto;
-  //padding: 0 30px;
+
+  @media (min-width: $grid-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   @media (min-width: $grid-lg) {
-    // grid-template-columns: repeat(2, 1fr);
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

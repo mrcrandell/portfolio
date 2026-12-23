@@ -9,7 +9,6 @@ definePageMeta({
     <SectionIntro />
     <SectionPortfolio />
     <SectionAbout />
-    <SectionBlog />
     <SectionContact />
   </div>
 </template>
